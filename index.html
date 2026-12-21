@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SOC 2 Readiness Assessment — Schub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@300;400;500;600;700;900&display=swap">
+<style>
+  :root{
+    --violet:#5B12A1; --violet-deep:#3F007C; --night:#220340; --night-2:#1A0233;
+    --band:#2D0653; --electric:#A440E5; --lavender:#807EFF;
+    --ink:#3A3A3A; --grey:#7C7C7C; --light:#F4F4F4; --ice:#F5F8FF;
+    --black:#050507; --white:#FFFFFF; --accent:#05CDC2;
+    --line:rgba(58,58,58,.12); --good:#15803D; --warn:#CA8A04; --serious:#EA580C; --crit:#DC2626;
+    --font:"Red Hat Display","Segoe UI",system-ui,-apple-system,Arial,sans-serif;
+    --r-sm:8px; --r-md:16px; --r-lg:20px; --r-pill:50px;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--light);color:var(--ink);font-family:var(--font);line-height:1.5;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:860px;margin:0 auto;padding:26px 20px 60px}
+  h1,h2,h3{letter-spacing:-.3px;text-wrap:balance;margin:0}
+  .nav{display:flex;align-items:center;gap:10px;margin-bottom:22px;flex-wrap:wrap}
+  .mark{width:30px;height:30px;border-radius:var(--r-sm);background:linear-gradient(135deg,var(--violet),var(--night));display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;flex:none}
+  .nav b{font-size:15px;color:var(--night)} .nav .tag{font-size:12.5px;color:var(--grey)}
+  .eyebrow{font-size:13px;font-weight:600;color:var(--accent);margin:0 0 10px}
+  .card{background:var(--white);border:1px solid var(--line);border-radius:var(--r-md);padding:32px}
+  .hero{background:radial-gradient(120% 140% at 15% 0%,var(--violet) 0%,var(--night) 55%,var(--night-2) 100%);color:#fff;border:none;border-radius:var(--r-lg);padding:46px 38px}
+  .hero h1{font-size:38px;font-weight:600;line-height:1.08;color:#fff;margin-bottom:14px}
+  .hero p{font-size:17px;font-weight:300;color:#EDE6F7;max-width:560px;margin:0 0 26px}
+  .meta{display:flex;gap:18px;flex-wrap:wrap;margin:0 0 28px}
+  .meta div{display:flex;align-items:center;gap:8px;color:#CDBEE6;font-size:13.5px}
+  .meta .dot{width:7px;height:7px;border-radius:50%;background:var(--accent);flex:none}
+  button{font-family:inherit;cursor:pointer;border:none}
+  a.btn{text-decoration:none}
+  .btn{background:var(--violet);color:#fff;font-weight:600;font-size:15.5px;padding:14px 26px;border-radius:var(--r-pill);transition:.15s;display:inline-flex;align-items:center;gap:8px;justify-content:center;line-height:1.2}
+  .btn:hover{background:var(--accent);color:var(--night)}
+  .btn.block{width:100%}
+  .btn.ghost{background:transparent;color:var(--violet);border:2px solid var(--violet);border-radius:var(--r-pill);padding:12px 24px}
+  .btn.ghost:hover{background:var(--ice)}
+  .hero .btn{background:var(--white);color:var(--violet)} .hero .btn:hover{background:var(--accent);color:var(--night)}
+  .note{font-size:12.5px;color:var(--violet-deep);background:var(--ice);border:1px dashed var(--violet);border-radius:var(--r-sm);padding:11px 13px;margin-top:20px;line-height:1.5}
+
+  .progress{height:6px;background:#E7E2F0;border-radius:99px;overflow:hidden;margin-bottom:7px}
+  .progress i{display:block;height:100%;background:var(--accent);transition:width .3s}
+  .pcount{display:flex;justify-content:space-between;gap:12px;font-size:12.5px;color:var(--grey);margin-bottom:24px}
+  .pcount span:last-child{text-align:right}
+  .qdom{font-size:12px;font-weight:600;color:var(--accent);margin-bottom:9px}
+  .qtext{font-size:21px;font-weight:600;color:var(--night);margin:0 0 20px;line-height:1.3}
+  .opt{display:block;width:100%;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:var(--r-sm);padding:15px 16px;margin-bottom:10px;font-size:15px;color:var(--ink);transition:.12s;line-height:1.35}
+  .opt:hover{border-color:var(--violet);background:#FBF8FF}
+  .opt.sel{border-color:var(--violet);background:#F6F0FD;box-shadow:inset 0 0 0 1px var(--violet)}
+  .group{margin-bottom:24px}
+  .group>label{display:block;font-size:16px;font-weight:600;color:var(--night);margin-bottom:11px;line-height:1.3}
+  .opts-row{display:flex;flex-wrap:wrap;gap:9px}
+  .chip{border:1.5px solid var(--line);background:#fff;border-radius:var(--r-pill);padding:10px 16px;font-size:14px;color:var(--ink);transition:.12s;line-height:1.25}
+  .chip:hover{border-color:var(--violet)} .chip.sel{border-color:var(--violet);background:var(--violet);color:#fff}
+  .nav-btns{display:flex;gap:12px;align-items:center;margin-top:14px;flex-wrap:wrap}
+  .nav-btns .btn{flex:1;min-width:180px}
+  .back{background:none;color:var(--grey);font-size:14px;padding:12px 4px}
+  .field{margin:15px 0}
+  .field label{display:block;font-size:14px;font-weight:600;color:var(--night);margin-bottom:7px}
+  .field input{width:100%;padding:14px 15px;border:1.5px solid var(--line);border-radius:var(--r-sm);font-size:15px;font-family:inherit}
+  .field input:focus{outline:none;border-color:var(--violet)}
+  .two{display:flex;gap:14px}.two .field{flex:1}
+  .err{color:var(--crit);font-size:13px;margin-top:8px;display:none}
+  .fine{font-size:12px;color:var(--grey);margin-top:14px;text-align:center}
+  .opt-flag{font-size:12px;color:var(--grey);font-weight:400}
+  .stay{background:#F0FBFA;border:1px solid var(--accent);border-radius:var(--r-sm);padding:12px 14px;font-size:13.5px;color:var(--violet-deep);margin:4px 0 8px;display:flex;gap:9px;align-items:flex-start;line-height:1.45}
+  .stay svg{width:18px;height:18px;color:var(--accent);flex:none;margin-top:1px}
+
+  /* loading / transition */
+  #loading{text-align:center;padding:60px 32px}
+  .lbar{height:12px;background:#E7E2F0;border-radius:99px;overflow:hidden;max-width:420px;margin:28px auto 0}
+  .lbar i{display:block;height:100%;width:6%;background:linear-gradient(90deg,var(--violet),var(--accent));border-radius:99px;transition:width .6s ease}
+  #lstatus{margin-top:16px;color:var(--grey);font-size:14px;min-height:20px}
+
+  /* results */
+  .stepper{display:flex;gap:14px;justify-content:center;margin-bottom:22px;flex-wrap:wrap}
+  .stepper span{font-size:12px;color:var(--grey);display:flex;align-items:center;gap:7px}
+  .stepper b{width:22px;height:22px;border-radius:50%;background:#E7E2F0;color:var(--grey);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700}
+  .stepper .on b{background:var(--violet);color:#fff} .stepper .on{color:var(--night);font-weight:600}
+  .gaugewrap{display:flex;flex-direction:column;align-items:center;margin:6px 0 8px}
+  .gauge{width:184px;height:184px;border-radius:50%;display:grid;place-items:center;position:relative}
+  .gauge::before{content:"";position:absolute;inset:15px;background:#fff;border-radius:50%}
+  .gauge .v{position:relative;text-align:center}
+  .gauge .n{font-size:52px;font-weight:700;line-height:1}.gauge .d{font-size:14px;color:var(--grey);font-weight:600}
+  .tier{display:inline-block;font-weight:600;font-size:14px;padding:6px 15px;border-radius:99px;margin-top:6px}
+  .summary{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:14px 0 2px}
+  .pill{font-size:12.5px;background:var(--light);border:1px solid var(--line);border-radius:99px;padding:5px 12px;color:var(--ink)}
+  .pill b{color:var(--night)}
+  .urg{background:#FFF4EC;border-color:#F2770C;color:#9A4B0E}
+  h2.sec{font-size:21px;color:var(--night);font-weight:600;margin:28px 0 8px;line-height:1.3}
+  .seclede{color:var(--grey);font-size:14px;margin:0 0 16px;line-height:1.5}
+  #narrative .nblock{margin:0 0 15px}
+  #narrative .nlabel{font-size:12px;font-weight:700;color:var(--accent);margin-bottom:4px}
+  #narrative p{font-size:15px;color:var(--ink);margin:0;line-height:1.55}
+  .dom{margin:13px 0}
+  .domhead{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:14.5px;margin-bottom:6px}
+  .domhead b{font-weight:600}
+  .domhead span{font-weight:700;font-variant-numeric:tabular-nums;flex:none}
+  .bar{height:9px;background:#EDE9F4;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;border-radius:99px;transition:width .6s}
+  .gap{border:1px solid var(--line);border-left:3px solid var(--serious);border-radius:var(--r-sm);padding:15px 16px;margin-bottom:11px;background:#fff}
+  .gap b{font-size:15px;color:var(--night)} .gap p{margin:6px 0 0;font-size:13.5px;color:var(--ink);line-height:1.55}
+
+  /* timeline — one concrete line, alternating */
+  .tlwrap{background:var(--night);border-radius:var(--r-md);padding:26px 16px 20px;overflow-x:auto}
+  .tlhead{color:#fff;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin:0 6px 14px}
+  .tlhead .rt{font-size:13px;color:#CDBEE6}.tlhead .rt b{color:var(--accent)}
+  .tl2{position:relative;display:flex;align-items:stretch;min-width:760px}
+  .tl2::before{content:"";position:absolute;left:14px;right:14px;top:142px;height:2px;background:rgba(255,255,255,.22)}
+  .node{flex:1;min-width:var(--min,156px);display:flex;flex-direction:column;align-items:center}
+  .slot{height:120px;width:100%;display:flex;justify-content:center;padding:0 6px}
+  .slot.top{align-items:flex-end;padding-bottom:7px}.slot.bot{align-items:flex-start;padding-top:7px}
+  .dot{height:44px;display:flex;align-items:center;justify-content:center;position:relative;z-index:1}
+  .tbadge{width:40px;height:40px;border-radius:50%;background:var(--night-2);border:2px solid var(--violet);display:flex;align-items:center;justify-content:center;color:var(--accent)}
+  .tbadge svg{width:20px;height:20px}
+  .tcard{max-width:158px;text-align:center}
+  .tm{color:var(--accent);font-size:11.5px;font-weight:600}
+  .tt{color:#fff;font-size:12.5px;font-weight:600;line-height:1.25;margin-top:3px}
+  .td{color:#C9BBE2;font-size:11px;line-height:1.3;margin-top:3px}
+
+  .cta{background:radial-gradient(120% 160% at 85% 0%,var(--violet) 0%,var(--night) 60%);border-radius:var(--r-md);padding:28px;margin-top:22px;text-align:center}
+  .cta h2{color:#fff;font-size:21px;font-weight:600}
+  .cta p{color:#CDBEE6;font-size:14px;margin:8px auto 18px;max-width:440px}
+  .cta .btn{background:var(--white);color:var(--violet)} .cta .btn:hover{background:var(--accent);color:var(--night)}
+  .intnote{font-size:12px;color:var(--grey);background:var(--light);border:1px solid var(--line);border-radius:var(--r-sm);padding:11px 13px;margin-top:16px;line-height:1.5}
+
+  .hidden{display:none}
+  .fade{animation:f .34s ease}@keyframes f{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  @media(max-width:720px){
+    .hero{padding:34px 24px}.hero h1{font-size:29px}.card{padding:22px}.qtext{font-size:19px}.two{flex-direction:column;gap:0}
+    .nav-btns .btn{min-width:0}
+    .tl2{flex-direction:column;min-width:0}.tl2::before{display:none}
+    .node{flex-direction:row;align-items:center;gap:13px;border-left:2px solid rgba(255,255,255,.22);padding:9px 0 9px 14px;margin-left:10px}
+    .slot{height:auto;width:auto;padding:0}.slot:empty{display:none}.dot{order:-1;height:auto}
+    .tcard{text-align:left;max-width:none}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="nav"><div class="mark">S</div><div><b>Schub</b> &nbsp;<span class="tag">Managed Compliance</span></div></div>
+
+  <!-- INTRO -->
+  <section id="intro" class="hero fade">
+    <p class="eyebrow">SOC 2 readiness check</p>
+    <h1>How audit-ready is your organization for SOC 2?</h1>
+    <p>Answer a few questions about how you run the business today and get an instant readiness score, a short analysis, your biggest gaps, and a roadmap to attestation built around your timeline.</p>
+    <div class="meta"><div><span class="dot"></span>4–5 minutes</div><div><span class="dot"></span>Plain-language questions</div><div><span class="dot"></span>Instant score + roadmap</div></div>
+    <button class="btn" onclick="go('about')">Start the assessment →</button>
+    <div class="note" style="background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.4);color:#E7DEF5">Prototype v1.2 · Schub brand. Readiness indicator, not a formal audit.</div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="card hidden">
+    <p class="eyebrow">About you & your company</p>
+    <h2 class="qtext">First, some context so we can shape your roadmap</h2>
+    <div id="aboutbody"></div>
+    <div class="nav-btns"><button class="back" onclick="go('intro')">← Back</button><button class="btn" id="aboutnext" onclick="afterAbout()" disabled>Continue →</button></div>
+  </section>
+
+  <!-- QUIZ -->
+  <section id="quiz" class="card hidden">
+    <div class="progress"><i id="pbar"></i></div>
+    <div class="pcount"><span id="pnum"></span><span id="pdom"></span></div>
+    <div id="qbody"></div>
+    <div class="nav-btns"><button class="back" id="backbtn" onclick="prev()">← Back</button><button class="btn" id="nextbtn" onclick="next()" disabled>Next</button></div>
+  </section>
+
+  <!-- GATE -->
+  <section id="gate" class="card hidden">
+    <p class="eyebrow">Almost there</p>
+    <h2 class="qtext">Where should we send your report?</h2>
+    <div class="stay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4Z"/></svg><div>We'll email your full report as a <b>PDF</b> — and your complete results appear right here on the next screen. Stay with us to see them.</div></div>
+    <div class="two">
+      <div class="field"><label>Full name</label><input id="fname" type="text" placeholder="Jane Doe" autocomplete="name"></div>
+      <div class="field"><label>Company</label><input id="company" type="text" placeholder="Company Inc." autocomplete="organization"></div>
+    </div>
+    <div class="field"><label>Email</label><input id="email" type="email" placeholder="you@company.com" autocomplete="email"><div class="err" id="emailerr"></div></div>
+    <div class="field"><label>Budget allocated for compliance this year <span class="opt-flag">(optional)</span></label><div class="opts-row" id="budgetrow"></div></div>
+    <button class="btn block" onclick="reveal()">See my results →</button>
+    <div class="fine">By continuing you agree that Schub may contact you about your assessment. No spam.</div>
+  </section>
+
+  <!-- LOADING -->
+  <section id="loading" class="card hidden">
+    <p class="eyebrow" style="text-align:center">Preparing your report</p>
+    <h2 class="qtext" style="text-align:center;margin-bottom:0">Analyzing your answers…</h2>
+    <div class="lbar"><i id="lbarfill"></i></div>
+    <div id="lstatus"></div>
+  </section>
+
+  <!-- RESULTS -->
+  <section id="results" class="card hidden"></section>
+</div>
+
+<script>
+/* ===== config to wire up ===== */
+const CALENDLY_URL = "https://calendly.com/luis-vinay-schub/meeting-ceo-q30"; // Schub CEO intro call (same as schub.cloud)
+// Lead capture. INTERNAL TEST build: FormSubmit relay (no account; one-time activation click) — works from any
+// normal host, emails each lead to the inbox below. For production on schub.cloud, swap this for your own
+// same-origin endpoint ("/api/soc2-lead") per INTEGRATION.md. Set to "" to disable capture.
+const LEAD_ENDPOINT = "https://formsubmit.co/ajax/eduardo@schub.cloud";
+const LEAD_MODE = "formsubmit"; // "formsubmit" | "json" (plain JSON POST to your own endpoint)
+
+/* ===== icons ===== */
+const ICON={
+  shield:'<path d="M12 3 5 6v5c0 5 3.5 7.6 7 9 3.5-1.4 7-4 7-9V6z"/><path d="m9 12 2 2 4-4"/>',
+  bank:'<path d="M3 21h18"/><path d="M5 21V10"/><path d="M19 21V10"/><path d="M9.5 21v-6"/><path d="M14.5 21v-6"/><path d="m2.5 10 9.5-6 9.5 6"/>',
+  eye:'<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/>',
+  audit:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1"/><circle cx="11" cy="12" r="2.3"/><path d="m13 14 2.3 2.3"/>',
+  report:'<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="m9 15 2 2 4-4"/>'
+};
+const svg=k=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+ICON[k]+'</svg>';
+const $=id=>document.getElementById(id);
+function go(id){['intro','about','quiz','gate','loading','results'].forEach(s=>$(s).classList.add('hidden'));$(id).classList.remove('hidden');window.scrollTo({top:0,behavior:'smooth'});}
+
+/* ===== qualifiers ===== */
+const ABOUT=[
+ {k:'size',label:'How many employees does the company have?',opts:[['0–50','s1'],['51–150','s2'],['151–500','s3'],['> 500','s4']]},
+ {k:'role',label:'What best describes your role?',opts:[['Founder / C-level','founder'],['Decision maker (director / manager)','decision'],['Technical (engineering / IT / security)','technical'],['Product','product'],['Operations / other','ops']]},
+ {k:'driver',label:'What is driving SOC 2 right now?',opts:[['A customer or prospect requires it to move forward','deal'],['Entering a new market or regulated industry','market'],['Proactive / competitive advantage','proactive'],['Just exploring','explore']]},
+ {k:'deadline',label:'Is there a target date?',opts:[['Yes — within 3 months','3'],['Within 6 months','6'],['Within 12 months','12'],['No fixed date','0']]},
+ {k:'type',label:'Which report do you need?',opts:[['SOC 2 Type I (point in time)','type1'],['SOC 2 Type II (over a period)','type2'],['Not sure yet','unsure']]}
+];
+const about={};
+function renderAbout(){
+  $('aboutbody').innerHTML=ABOUT.map((g,gi)=>`<div class="group"><label>${g.label}</label><div class="opts-row">${
+    g.opts.map(o=>`<button class="chip" onclick="pickChip(${gi},'${o[1]}',this)">${o[0]}</button>`).join('')}</div></div>`).join('');
+}
+function pickChip(gi,v,el){about[ABOUT[gi].k]=v;el.parentNode.querySelectorAll('.chip').forEach(c=>c.classList.remove('sel'));el.classList.add('sel');$('aboutnext').disabled=Object.keys(about).length<ABOUT.length;}
+function afterAbout(){i=0;go('quiz');render();}
+
+/* ===== readiness questions ===== */
+const DOM=[
+ {k:'Governance & organization',crit:'CC1',act:'documenting and approving core policies',svc:"Schub's Managed Compliance team can stand up your policy framework and run a full SOC 2 gap assessment, so you enter the audit with controls mapped to the Trust Services Criteria."},
+ {k:'Access control & IAM',crit:'CC6',act:'enforcing MFA and regular access reviews',svc:'Schub can review how access works across your tools, roll out MFA/SSO and set up regular access reviews \u2014 one of the fastest ways to lift an auditor\u2019s confidence.'},
+ {k:'Change management & SDLC',crit:'CC8',act:'adding review and automated checks to releases',svc:'Schub can formalize change management and build security checks and a quality gate into your release process, so every change produces evidence automatically.'},
+ {k:'Monitoring & logging',crit:'CC7',act:'centralizing logs with alerting',svc:'Schub\u2019s Managed Cloud Security can centralize your logs and alerting (a managed SIEM) with defined retention, so unusual activity is caught and evidenced.'},
+ {k:'Incident response & continuity',crit:'CC7',act:'writing and testing an incident plan and backups',svc:'Schub can build and test your incident-response plan and your backup/recovery with clear recovery targets, turning a gap into audit-ready evidence.'},
+ {k:'Vendors & data protection',crit:'CC9 / Confidentiality',act:'encrypting and inventorying your data',svc:'Schub can help you encrypt data end to end, inventory and classify what you hold, and run vendor due diligence \u2014 core to the Confidentiality and Privacy criteria.'}
+];
+const O4=(a,b,c,d)=>[[a,0],[b,1],[c,2],[d,3]];
+const Q=[
+ {d:0,t:'Do you have documented, approved security & compliance policies?',o:O4('No formal policies','Informal or scattered drafts','Documented, but not reviewed regularly','Documented, approved & reviewed at least yearly')},
+ {d:0,t:'Is there a clear owner for security & compliance?',o:O4('No one owns it','Shared informally','Part-time assigned role','A formal role (CISO/lead) with a mandate')},
+ {d:0,t:'Are roles & responsibilities written down?',o:O4('No org chart or job descriptions','Org chart only','Job descriptions for some roles','Current org chart + documented responsibilities')},
+ {d:1,t:'Is two-factor login (MFA) turned on for your key systems?',o:O4('Not turned on','On a few systems','On the main systems','Required everywhere, with single sign-on')},
+ {d:1,t:'When someone joins or leaves, how is their access set up and removed?',o:O4('Informally — when we remember','Manually, with a basic list','A documented checklist every time','A standard process we track and review')},
+ {d:1,t:'Who can get into your most sensitive admin accounts (the "keys to everything")?',o:O4('Not really tracked, or shared logins','A few people, no formal control','Limited to specific people, used carefully','Few people, least access, reviewed regularly')},
+ {d:2,t:'Do you have a process for making changes to your live systems?',o:O4('Direct changes, no record','Informal heads-up to the team','Approval + a change log','Reviewed, tested & traceable every time')},
+ {d:2,t:'Are changes to your software reviewed by someone before going live?',o:O4('No review','Occasional, informal review','Required review by a peer','Required review + automated checks')},
+ {d:2,t:'Are there automated security checks when you ship software?',o:O4('None','Ad hoc','Periodic scans','Automated scans + a quality gate before release')},
+ {d:3,t:'Are your system logs collected in one place?',o:O4('No central logging','Scattered per system','Centralized','Centralized + alerts + a set retention period')},
+ {d:3,t:'Would you notice an unusual login or access today?',o:O4('Probably not','Only if obvious','With manual review','Automatic alerts + continuous monitoring')},
+ {d:4,t:'Do you have a plan for handling a security incident?',o:O4('No','An informal idea, not written','Documented','Documented, recorded & practiced')},
+ {d:4,t:'How are backups and recovery handled?',o:O4("We don't have reliable backups",'We back up, but have never tested a restore','We back up and test restoring now and then','Automatic backups, tested, with recovery targets set')},
+ {d:5,t:'Is your data protected (encrypted) when stored and when sent?',o:O4('Neither reliably','Only when sent','Both, on the main systems','Both, everywhere, with managed keys')},
+ {d:5,t:'Do you know what customer/personal data you hold and where it lives?',o:O4('Not with certainty','Partially','A documented inventory','Inventory + classification + a data map')},
+ {d:5,t:'Do you check the security of your vendors / suppliers?',o:O4('No','Only informally','A review when we sign them up','Due diligence + periodic review + contract clauses')}
+];
+const answers=new Array(Q.length).fill(null);
+let i=0;
+function render(){
+  const q=Q[i];
+  $('pbar').style.width=(i/Q.length*100)+'%';
+  $('pnum').textContent=`Question ${i+1} of ${Q.length}`;
+  $('pdom').textContent=DOM[q.d].k;
+  let h=`<div class="fade"><div class="qdom">${DOM[q.d].k} · ${DOM[q.d].crit}</div><div class="qtext">${q.t}</div>`;
+  q.o.forEach((o,idx)=>{h+=`<button class="opt${answers[i]===idx?' sel':''}" onclick="pick(${idx})">${o[0]}</button>`;});
+  $('qbody').innerHTML=h+`</div>`;
+  $('backbtn').style.visibility=i===0?'hidden':'visible';
+  $('nextbtn').disabled=answers[i]===null;
+  $('nextbtn').textContent=i===Q.length-1?'Finish →':'Next';
+}
+function pick(idx){answers[i]=idx;render();}
+function prev(){if(i>0){i--;render();}else go('about');}
+function next(){if(answers[i]===null)return;if(i<Q.length-1){i++;render();}else go('gate');}
+
+/* ===== gate + email validation (simple, best-effort) ===== */
+const BUDGET=[['Not sure yet','na'],['< 15k USD','low'],['15k–40k USD','mid'],['40k+ USD','high']];
+let budget=null;
+$('budgetrow').innerHTML=BUDGET.map(b=>`<button class="chip" onclick="pickBudget('${b[1]}',this)">${b[0]}</button>`).join('');
+function pickBudget(v,el){budget=v;el.parentNode.querySelectorAll('.chip').forEach(c=>c.classList.remove('sel'));el.classList.add('sel');}
+function emailProblem(e){
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(e)) return 'Please enter a valid email address.';
+  const dom=e.split('@')[1].toLowerCase();
+  const junk=['test.com','example.com','mailinator.com','tempmail.com','guerrillamail.com','10minutemail.com','yopmail.com','trashmail.com','sharklasers.com'];
+  if(junk.includes(dom)) return 'Please use a real email so we can send your report.';
+  if(/^(test|asdf|aaa+|qwerty|noone|nobody|none|na)@/i.test(e)) return 'Please enter a real email address.';
+  return '';
+}
+function reveal(){
+  const name=$('fname').value.trim(), company=$('company').value.trim(), e=$('email').value.trim();
+  const err=$('emailerr');
+  if(!name||!company){err.textContent='Please add your name and company.';err.style.display='block';return;}
+  const ep=emailProblem(e);
+  if(ep){err.textContent=ep;err.style.display='block';return;}
+  err.style.display='none';
+  const {flat,ctx}=buildData({name,company,email:e});
+  submitLead(flat);
+  runTransition(ctx);
+}
+
+/* ===== lead capture -> Schub-owned endpoint =====
+   Fires once, silently, the instant the visitor submits the gate (no extra click, no redirect).
+   Contract: HTTPS POST, Content-Type application/json, body = the flat lead object (all fields in
+   ACOL + contact + qualifiers + scores; see buildData). keepalive lets it complete even if the
+   visitor navigates away. Your endpoint should return 2xx and append the row to the Leads store.
+   Transport is TLS; no secrets live in this page — auth/keys belong in the server-side handler. */
+function submitLead(flat){
+  if(!LEAD_ENDPOINT) return;
+  let body=flat;
+  if(LEAD_MODE==='formsubmit'){
+    // FormSubmit AJAX: CORS-enabled JSON; emails the lead instantly as a table. First submission triggers a
+    // one-time activation email to the inbox above (click "Activate Form" once).
+    body=Object.assign({ _subject:"New SOC 2 readiness lead: "+(flat.Company||flat.Name||""), _template:"table", _captcha:"false" }, flat);
+  }
+  try{
+    fetch(LEAD_ENDPOINT, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(body), keepalive:true}).catch(()=>{});
+  }catch(e){}
+}
+
+/* ===== scoring ===== */
+function band(s){
+  if(s<=30)return{l:'Starting point',c:'var(--crit)',m:"the base of controls SOC 2 expects isn't in place yet"};
+  if(s<=55)return{l:'Foundations',c:'var(--serious)',m:'the building blocks are there but not yet consistent'};
+  if(s<=75)return{l:'Developing',c:'var(--warn)',m:"you're close, with a few concrete controls and evidence to finish"};
+  return{l:'Audit-ready',c:'var(--good)',m:'you have a solid base, with mostly evidence and polish left'};
+}
+const dcolor=s=>s<=30?'var(--crit)':s<=55?'var(--serious)':s<=75?'var(--warn)':'var(--good)';
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function fmt(base,off,len){
+  const s=new Date(base.getFullYear(),base.getMonth()+off,1), e=new Date(base.getFullYear(),base.getMonth()+off+len-1,1);
+  if(len<=1)return MON[s.getMonth()]+' '+s.getFullYear();
+  if(s.getFullYear()===e.getFullYear())return MON[s.getMonth()]+'–'+MON[e.getMonth()]+' '+s.getFullYear();
+  return MON[s.getMonth()]+' '+s.getFullYear()+' – '+MON[e.getMonth()]+' '+e.getFullYear();
+}
+function buildTimeline(score){
+  const base=new Date();base.setMonth(base.getMonth()+1);
+  const type=about.type,t2=type==='type2',rem=score<40?3:score<70?2:1;
+  const ph=[];
+  ph.push({len:rem,icon:'shield',top:'Readiness & remediation',bot:'Close priority gaps · build evidence'});
+  ph.push({len:1,icon:'bank',top:'Auditor & budget',bot:'Select auditor · confirm scope'});
+  if(t2)ph.push({len:3,icon:'eye',top:'Observation period',bot:'Controls operate (3–6 months)'});
+  ph.push({len:1,icon:'audit',top:(type==='type1'?'Type I audit':'Type II audit'),bot:'Auditor testing & review'});
+  ph.push({len:1,icon:'report',top:'Attestation',bot:'SOC 2 report issued (~20 business days)'});
+  let off=0;const total=ph.reduce((a,p)=>a+p.len,0);
+  const html=ph.map((p,idx)=>{
+    const lbl=fmt(base,off,p.len);off+=p.len;const even=idx%2===0;
+    const card=`<div class="tcard"><div class="tm">${lbl}</div><div class="tt">${p.top}</div><div class="td">${p.bot}</div></div>`;
+    return `<div class="node"><div class="slot top">${even?card:''}</div><div class="dot"><span class="tbadge">${svg(p.icon)}</span></div><div class="slot bot">${even?'':card}</div></div>`;
+  }).join('');
+  const readyBy=fmt(base,total-1,1),dl=parseInt(about.deadline,10);
+  let warn='';
+  if(dl>0&&total>dl)warn=`<div class="note" style="margin-top:14px;background:#FFF4EC;border-color:#F2770C;color:#9A4B0E"><b>Aggressive timeline.</b> Your target (${dl} months) is shorter than the ~${total} months this path needs. Consider starting with <b>Type I</b> as a bridge, running remediation in parallel, or scoping tightly.</div>`;
+  if(type==='unsure')warn+=`<div class="note" style="margin-top:14px">Shown as a <b>Type I</b> path (faster). Type I attests control design at a point in time; Type II then proves controls operate over 3–6 months. Many teams do Type I first, then Type II.</div>`;
+  return{html,total,readyBy,warn};
+}
+
+/* ===== build data + context ===== */
+function labels(){
+  return{
+    size:{s1:'0–50',s2:'51–150',s3:'151–500',s4:'500+'}[about.size],
+    role:{founder:'Founder / C-level',decision:'Decision maker',technical:'Technical',product:'Product',ops:'Operations'}[about.role],
+    driver:{deal:'Customer-driven',market:'New market',proactive:'Proactive',explore:'Exploring'}[about.driver],
+    type:{type1:'Type I',type2:'Type II',unsure:'Type (TBD)'}[about.type],
+    deadline:{'3':'within 3 months','6':'within 6 months','12':'within 12 months','0':'no fixed date'}[about.deadline]
+  };
+}
+function buildData(contact){
+  const dscore=DOM.map((_,d)=>{const qs=Q.map((q,idx)=>({q,idx})).filter(x=>x.q.d===d);const sum=qs.reduce((a,x)=>a+answers[x.idx],0);return Math.round(sum/(qs.length*3)*100);});
+  const total=Math.round(answers.reduce((a,b)=>a+b,0)/(Q.length*3)*100);
+  const b=band(total);
+  const gaps=DOM.map((dm,d)=>({dm,s:dscore[d]})).sort((x,y)=>x.s-y.s).slice(0,3);
+  const bestIdx=dscore.indexOf(Math.max(...dscore));
+  const tl=buildTimeline(total);const L=labels();const urgent=about.driver==='deal';
+
+  const doms=dscore.map((s,d)=>`<div class="dom"><div class="domhead"><b>${DOM[d].k}</b><span style="color:${dcolor(s)}">${s}%</span></div><div class="bar"><i style="width:${s}%;background:${dcolor(s)}"></i></div></div>`).join('');
+  const gapsHtml=gaps.map(g=>`<div class="gap"><b>${g.dm.k} — ${g.s}%</b><p>${g.dm.svc}</p></div>`).join('');
+
+  // short structured narrative (3 segments). Fallback always available.
+  const fallbackText=[
+    `At ${total}/100 ("${b.l}"), ${b.m} for a ${L.size}-person path to ${L.type}.`,
+    `Your strongest area is ${DOM[bestIdx].k.toLowerCase()} — a solid base to build evidence on.`,
+    `Focus first on ${gaps[0].dm.k.toLowerCase()} and ${gaps[1].dm.k.toLowerCase()}: start by ${gaps[0].dm.act} and ${gaps[1].dm.act}.`
+  ].join('\n---\n');
+  const prompt=`You are a SOC 2 readiness advisor for Schub, a managed compliance provider. Write a brief readiness note in English, calm and engineering-confident — no hype, no exclamation marks, no markdown, no headings, no labels. Base it ONLY on the DATA; invent no numbers, dates, tools or client names. Return exactly three segments separated by a line containing only --- and keep each segment to 1–2 short sentences. Segment 1: what an overall score of ${total}/100 ("${b.l}") means for a ${L.size}-person organization targeting a ${L.type} report. Segment 2: name their single strongest area and why it helps. Segment 3: name the top two areas to focus on and the concrete next action for each. DATA — overall ${total}/100 (${b.l}); by area ${dscore.map((s,d)=>DOM[d].k+' '+s+'%').join(', ')}; size ${L.size}; driver ${L.driver}; target ${L.type}; deadline ${L.deadline}.`;
+
+  const ctx={total,b,dscore,gaps,tl,L,urgent,contact,budget,prompt,fallbackText,doms,gapsHtml,finalNarrative:fallbackText};
+
+  // flat row for SharePoint Excel (one lead = one row)
+  const ACOL=['Q01_Policies','Q02_SecurityOwner','Q03_Roles','Q04_MFA','Q05_JoinerLeaver','Q06_AdminAccess','Q07_ChangeProcess','Q08_CodeReview','Q09_PipelineChecks','Q10_CentralLogs','Q11_DetectAnomalies','Q12_IncidentPlan','Q13_Backups','Q14_Encryption','Q15_DataInventory','Q16_VendorSecurity'];
+  const flat={
+    Timestamp:new Date().toISOString(), Name:contact.name, Company:contact.company, Email:contact.email,
+    Role:L.role, CompanySize:L.size, Driver:L.driver, Deadline:L.deadline, ReportType:L.type, Budget:budget||''
+  };
+  ACOL.forEach((k,idx)=>{ flat[k]=Q[idx].o[answers[idx]][0]; }); // every form answer in its own column
+  Object.assign(flat,{
+    OverallScore:total, Readiness:b.l,
+    Score_Governance:dscore[0], Score_Access:dscore[1], Score_Change:dscore[2],
+    Score_Monitoring:dscore[3], Score_Incident:dscore[4], Score_Vendors:dscore[5],
+    EstReadyBy:tl.readyBy, EstMonths:tl.total, LeadRouting:urgent?'sales':'nurture'
+  });
+  return {flat,ctx};
+}
+
+/* ===== transition (hide the LLM writing) ===== */
+function getNarrative(ctx){
+  return new Promise(resolve=>{
+    let done=false; const fin=t=>{if(!done){done=true;resolve(t&&t.trim()?t.trim():ctx.fallbackText);}};
+    setTimeout(()=>fin(ctx.fallbackText),13000);
+    (async()=>{
+      try{
+        if(!window.claude||typeof window.claude.use!=='function')return fin(ctx.fallbackText);
+        const sample=await claude.use('sample');
+        if(!sample)return fin(ctx.fallbackText);
+        const res=await sample(ctx.prompt,{modelTier:'default'});
+        fin(res&&res.text?res.text:ctx.fallbackText);
+      }catch(e){fin(ctx.fallbackText);}
+    })();
+  });
+}
+function runTransition(ctx){
+  go('loading');
+  const fill=$('lbarfill'), st=$('lstatus');
+  const steps=[['Scoring your answers',28],['Mapping gaps to SOC 2 criteria',58],['Writing your readiness report',86]];
+  let k=0; st.textContent=steps[0][0]; fill.style.width=steps[0][1]+'%';
+  const iv=setInterval(()=>{k++;if(k<steps.length){st.textContent=steps[k][0];fill.style.width=steps[k][1]+'%';}else clearInterval(iv);},1100);
+  const minWait=new Promise(r=>setTimeout(r,3400));
+  Promise.all([getNarrative(ctx),minWait]).then(([text])=>{
+    clearInterval(iv); ctx.finalNarrative=text;
+    st.textContent='Ready'; fill.style.width='100%';
+    setTimeout(()=>{renderResults(ctx);go('results');},520);
+  });
+}
+
+/* ===== results ===== */
+function renderResults(ctx){
+  const {total,b,L,urgent,tl,doms,gapsHtml}=ctx;
+  $('results').innerHTML=`<div class="fade">
+    <div class="stepper"><span class="rstep" data-s="1"><b>1</b>Score</span><span class="rstep" data-s="2"><b>2</b>Breakdown</span><span class="rstep" data-s="3"><b>3</b>Roadmap</span></div>
+
+    <div class="rpanel" id="r1">
+      <div style="text-align:center">
+        <p class="eyebrow" style="text-align:center">Your SOC 2 readiness</p>
+        <div class="gaugewrap"><div class="gauge" style="background:conic-gradient(${b.c} ${total*3.6}deg,#EDE9F4 0)"><div class="v"><div class="n" style="color:${b.c}">${total}</div><div class="d">/ 100</div></div></div>
+        <div class="tier" style="background:${b.c}1A;color:${b.c}">${b.l}</div></div>
+        <div class="summary"><span class="pill">Size <b>${L.size}</b></span><span class="pill">You <b>${L.role}</b></span><span class="pill">Goal <b>${L.type}</b></span><span class="pill ${urgent?'urg':''}">${urgent?'A deal depends on this':L.driver}</span></div>
+      </div>
+      <h2 class="sec">What this means for you</h2>
+      <div id="narrative"></div>
+      <div class="nav-btns"><button class="btn block" onclick="showPart(2)">Next: your area breakdown →</button></div>
+    </div>
+
+    <div class="rpanel hidden" id="r2">
+      <h2 class="sec">Breakdown by area</h2>
+      <p class="seclede">How each SOC 2 area scored, from your answers.</p>
+      ${doms}
+      <h2 class="sec">Your 3 priority gaps — and how Schub closes them</h2>
+      ${gapsHtml}
+      <div class="nav-btns"><a class="btn" href="${CALENDLY_URL}" target="_blank" rel="noopener">Book a call about our services</a><button class="btn ghost" onclick="showPart(3)">See your roadmap →</button></div>
+      <div style="text-align:center"><button class="back" onclick="showPart(1)">← Back</button></div>
+    </div>
+
+    <div class="rpanel hidden" id="r3">
+      <h2 class="sec">Your personalized roadmap to SOC 2</h2>
+      <p class="seclede">Generated from your answers — target <b>${L.type}</b>, estimated ready by <b>${tl.readyBy}</b> (~${tl.total} months).</p>
+      <div class="tlwrap"><div class="tlhead"><div style="font-weight:600;font-size:14px;color:#fff">Path to attestation</div><div class="rt">Est. ready by <b>${tl.readyBy}</b></div></div><div class="tl2">${tl.html}</div></div>
+      ${tl.warn}
+      <div class="cta"><h2>Turn this into a plan</h2><p>A 30-minute review with a Schub specialist to convert your score into a prioritized remediation roadmap.</p><a class="btn" href="${CALENDLY_URL}" target="_blank" rel="noopener">Book a free review</a></div>
+      <div class="intnote"><b>Internal note (not shown to the lead):</b> ${ctx.contact.name} · ${ctx.contact.company} · score ${total}/100 · ${L.type} · ${L.size} · ${L.role} · ${L.driver}${ctx.budget?' · budget '+ctx.budget:''}. ${urgent?'Customer-driven → route to sales now.':'Nurture toward a readiness engagement.'} Full form data is written to the SharePoint Excel on submit.</div>
+      <div style="text-align:center"><button class="back" onclick="showPart(2)">← Back</button> &nbsp; <button class="back" onclick="location.reload()">Start over</button></div>
+    </div>
+  </div>`;
+  paintNarr(ctx.finalNarrative);
+  showPart(1);
+}
+function paintNarr(text){
+  const el=$('narrative'); if(!el)return; el.innerHTML='';
+  const L3=['The status',"What's working","Where to focus"];
+  let segs=text.split(/\n*---\n*/).map(s=>s.trim()).filter(Boolean);
+  if(segs.length<3) segs=text.split(/\n\n+/).map(s=>s.trim()).filter(Boolean);
+  if(segs.length>=3){
+    for(let n=0;n<3;n++){const d=document.createElement('div');d.className='nblock';
+      const lab=document.createElement('div');lab.className='nlabel';lab.textContent=L3[n];
+      const p=document.createElement('p');p.textContent=segs[n];
+      d.appendChild(lab);d.appendChild(p);el.appendChild(d);}
+  }else{
+    segs.forEach(s=>{const d=document.createElement('div');d.className='nblock';const p=document.createElement('p');p.textContent=s;d.appendChild(p);el.appendChild(d);});
+  }
+}
+function showPart(n){
+  ['r1','r2','r3'].forEach((id,ix)=>{const el=$(id);if(el)el.classList.toggle('hidden',ix!==n-1);});
+  document.querySelectorAll('.rstep').forEach(s=>s.classList.toggle('on',+s.dataset.s<=n));
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+renderAbout();
+</script>
+</body>
+</html>
