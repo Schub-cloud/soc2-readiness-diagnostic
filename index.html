@@ -394,7 +394,7 @@ function buildData(contact){
   const ACOL=['Q01_Policies','Q02_SecurityOwner','Q03_Roles','Q04_MFA','Q05_JoinerLeaver','Q06_AdminAccess','Q07_ChangeProcess','Q08_CodeReview','Q09_PipelineChecks','Q10_CentralLogs','Q11_DetectAnomalies','Q12_IncidentPlan','Q13_Backups','Q14_Encryption','Q15_DataInventory','Q16_VendorSecurity'];
   const flat={
     Timestamp:new Date().toISOString(), Name:contact.name, Company:contact.company, Email:contact.email,
-    Role:L.role, CompanySize:L.size, Driver:L.driver, Deadline:L.deadline, ReportType:L.type, Budget:budget||''
+    Role:L.role, CompanySize:L.size, Driver:L.driver, Deadline:L.deadline, ReportType:L.type, Budget:({na:'Not sure yet',low:'< 15k USD',mid:'15k–40k USD',high:'40k+ USD'}[budget]||'')
   };
   ACOL.forEach((k,idx)=>{ flat[k]=Q[idx].o[answers[idx]][0]; }); // every form answer in its own column
   Object.assign(flat,{
