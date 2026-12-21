@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SOC 2 Readiness Assessment — Schub</title>
+<link rel="icon" href="https://schub.cloud/wp-content/uploads/2024/10/cropped-FAVICON--270x270.png">
+<link rel="apple-touch-icon" href="https://schub.cloud/wp-content/uploads/2024/10/cropped-FAVICON--270x270.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@300;400;500;600;700;900&display=swap">
 <style>
@@ -136,20 +138,38 @@
     .slot{height:auto;width:auto;padding:0}.slot:empty{display:none}.dot{order:-1;height:auto}
     .tcard{text-align:left;max-width:none}
   }
+  /* ===== brand + feedback revisions ===== */
+  .nav .logo{height:30px;width:auto;display:block}
+  .wm{display:none;align-items:center;gap:8px}.wm b{color:var(--night);font-size:18px}
+  .navtag{color:var(--grey);font-size:12.5px;align-self:center}
+  .herobox{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-left:3px solid var(--accent);border-radius:var(--r-md);padding:18px 20px;margin:4px 0 20px}
+  .herobox p{margin:0 0 10px;color:#F1EAF9;font-size:16px;line-height:1.5}.herobox p:last-child{margin:0}
+  .herobox .hv{font-size:14.5px;color:#CFC2E6}
+  .herobox b{color:#fff;font-weight:600}
+  .backbig{border:1.5px solid var(--line);border-radius:var(--r-pill);padding:11px 22px;color:var(--violet);font-weight:600;background:#fff}
+  .backbig:hover{border-color:var(--violet);background:var(--ice)}
+  .quiznav{justify-content:flex-start}
+  .startover{margin-top:22px}.startover p{font-size:13px;color:var(--grey);margin:0 0 10px;text-align:center}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <div class="nav"><div class="mark">S</div><div><b>Schub</b> &nbsp;<span class="tag">Managed Compliance</span></div></div>
+  <div class="nav">
+    <img class="logo" src="https://schub.cloud/wp-content/uploads/2025/10/Logo-3.svg" alt="Schub" onerror="this.remove();var w=document.getElementById('wm');if(w)w.style.display='inline-flex'">
+    <span id="wm" class="wm"><span class="mark">S</span><b>Schub</b></span>
+    <span class="navtag">Managed Compliance</span>
+  </div>
 
   <!-- INTRO -->
   <section id="intro" class="hero fade">
     <p class="eyebrow">SOC 2 readiness check</p>
     <h1>How audit-ready is your organization for SOC 2?</h1>
-    <p>Answer a few questions about how you run the business today and get an instant readiness score, a short analysis, your biggest gaps, and a roadmap to attestation built around your timeline.</p>
+    <div class="herobox">
+      <p>In about 4 minutes you'll get an <b>instant readiness score</b>, a clear read on your <b>biggest gaps</b>, and a <b>personalized roadmap to attestation</b> built around your timeline — all mapped to the SOC 2 Trust Services Criteria.</p>
+      <p class="hv">Most teams start SOC 2 unsure what an auditor will actually expect. You'll walk away knowing your number, what's holding you back, and the fastest path to the report your customers keep asking for.</p>
+    </div>
     <div class="meta"><div><span class="dot"></span>4–5 minutes</div><div><span class="dot"></span>Plain-language questions</div><div><span class="dot"></span>Instant score + roadmap</div></div>
     <button class="btn" onclick="go('about')">Start the assessment →</button>
-    <div class="note" style="background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.4);color:#E7DEF5">Prototype v1.2 · Schub brand. Readiness indicator, not a formal audit.</div>
   </section>
 
   <!-- ABOUT -->
@@ -165,14 +185,14 @@
     <div class="progress"><i id="pbar"></i></div>
     <div class="pcount"><span id="pnum"></span><span id="pdom"></span></div>
     <div id="qbody"></div>
-    <div class="nav-btns"><button class="back" id="backbtn" onclick="prev()">← Back</button><button class="btn" id="nextbtn" onclick="next()" disabled>Next</button></div>
+    <div class="nav-btns quiznav"><button class="back backbig" id="backbtn" onclick="prev()">← Back</button></div>
   </section>
 
   <!-- GATE -->
   <section id="gate" class="card hidden">
     <p class="eyebrow">Almost there</p>
     <h2 class="qtext">Where should we send your report?</h2>
-    <div class="stay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4Z"/></svg><div>We'll email your full report as a <b>PDF</b> — and your complete results appear right here on the next screen. Stay with us to see them.</div></div>
+    <div class="stay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4Z"/></svg><div>Your full results — score, gaps and personalized roadmap — appear <b>on the very next screen, instantly</b>. We'll also email you the complete report as a PDF so you can share it with your team.</div></div>
     <div class="two">
       <div class="field"><label>Full name</label><input id="fname" type="text" placeholder="Jane Doe" autocomplete="name"></div>
       <div class="field"><label>Company</label><input id="company" type="text" placeholder="Company Inc." autocomplete="organization"></div>
@@ -243,22 +263,22 @@ const DOM=[
 ];
 const O4=(a,b,c,d)=>[[a,0],[b,1],[c,2],[d,3]];
 const Q=[
- {d:0,t:'Do you have documented, approved security & compliance policies?',o:O4('No formal policies','Informal or scattered drafts','Documented, but not reviewed regularly','Documented, approved & reviewed at least yearly')},
- {d:0,t:'Is there a clear owner for security & compliance?',o:O4('No one owns it','Shared informally','Part-time assigned role','A formal role (CISO/lead) with a mandate')},
- {d:0,t:'Are roles & responsibilities written down?',o:O4('No org chart or job descriptions','Org chart only','Job descriptions for some roles','Current org chart + documented responsibilities')},
- {d:1,t:'Is two-factor login (MFA) turned on for your key systems?',o:O4('Not turned on','On a few systems','On the main systems','Required everywhere, with single sign-on')},
- {d:1,t:'When someone joins or leaves, how is their access set up and removed?',o:O4('Informally — when we remember','Manually, with a basic list','A documented checklist every time','A standard process we track and review')},
- {d:1,t:'Who can get into your most sensitive admin accounts (the "keys to everything")?',o:O4('Not really tracked, or shared logins','A few people, no formal control','Limited to specific people, used carefully','Few people, least access, reviewed regularly')},
- {d:2,t:'Do you have a process for making changes to your live systems?',o:O4('Direct changes, no record','Informal heads-up to the team','Approval + a change log','Reviewed, tested & traceable every time')},
- {d:2,t:'Are changes to your software reviewed by someone before going live?',o:O4('No review','Occasional, informal review','Required review by a peer','Required review + automated checks')},
- {d:2,t:'Are there automated security checks when you ship software?',o:O4('None','Ad hoc','Periodic scans','Automated scans + a quality gate before release')},
- {d:3,t:'Are your system logs collected in one place?',o:O4('No central logging','Scattered per system','Centralized','Centralized + alerts + a set retention period')},
- {d:3,t:'Would you notice an unusual login or access today?',o:O4('Probably not','Only if obvious','With manual review','Automatic alerts + continuous monitoring')},
- {d:4,t:'Do you have a plan for handling a security incident?',o:O4('No','An informal idea, not written','Documented','Documented, recorded & practiced')},
- {d:4,t:'How are backups and recovery handled?',o:O4("We don't have reliable backups",'We back up, but have never tested a restore','We back up and test restoring now and then','Automatic backups, tested, with recovery targets set')},
- {d:5,t:'Is your data protected (encrypted) when stored and when sent?',o:O4('Neither reliably','Only when sent','Both, on the main systems','Both, everywhere, with managed keys')},
- {d:5,t:'Do you know what customer/personal data you hold and where it lives?',o:O4('Not with certainty','Partially','A documented inventory','Inventory + classification + a data map')},
- {d:5,t:'Do you check the security of your vendors / suppliers?',o:O4('No','Only informally','A review when we sign them up','Due diligence + periodic review + contract clauses')}
+ {d:0,t:'Are your security and compliance policies documented, formally approved, and kept current?',o:O4('No formal policies','Informal or scattered drafts','Documented, but not reviewed regularly','Documented, approved & reviewed at least yearly')},
+ {d:0,t:'Is there clear, accountable ownership for security and compliance?',o:O4('No one owns it','Shared informally','Part-time assigned role','A formal role (CISO/lead) with a mandate')},
+ {d:0,t:'Are security roles and responsibilities formally defined and documented?',o:O4('No org chart or job descriptions','Org chart only','Job descriptions for some roles','Current org chart + documented responsibilities')},
+ {d:1,t:'Is multi-factor authentication (MFA) enforced across your critical systems?',o:O4('Not turned on','On a few systems','On the main systems','Required everywhere, with single sign-on')},
+ {d:1,t:'How is access provisioned and revoked when people join or leave?',o:O4('Informally — when we remember','Manually, with a basic list','A documented checklist every time','A standard process we track and review')},
+ {d:1,t:'How is privileged (admin) access to your most sensitive systems controlled?',o:O4('Not really tracked, or shared logins','A few people, no formal control','Limited to specific people, used carefully','Few people, least access, reviewed regularly')},
+ {d:2,t:'How are changes to production systems governed?',o:O4('Direct changes, no record','Informal heads-up to the team','Approval + a change log','Reviewed, tested & traceable every time')},
+ {d:2,t:'Are code changes peer-reviewed before they reach production?',o:O4('No review','Occasional, informal review','Required review by a peer','Required review + automated checks')},
+ {d:2,t:'Are automated security checks built into your release pipeline?',o:O4('None','Ad hoc','Periodic scans','Automated scans + a quality gate before release')},
+ {d:3,t:'Are system and application logs centrally collected?',o:O4('No central logging','Scattered per system','Centralized','Centralized + alerts + a set retention period')},
+ {d:3,t:'Would you detect anomalous access or sign-in activity today?',o:O4('Probably not','Only if obvious','With manual review','Automatic alerts + continuous monitoring')},
+ {d:4,t:'Do you have a documented incident response plan?',o:O4('No','An informal idea, not written','Documented','Documented, recorded & practiced')},
+ {d:4,t:'How are backups and recovery managed and tested?',o:O4("We don't have reliable backups",'We back up, but have never tested a restore','We back up and test restoring now and then','Automatic backups, tested, with recovery targets set')},
+ {d:5,t:'Is your data encrypted both at rest and in transit?',o:O4('Neither reliably','Only when sent','Both, on the main systems','Both, everywhere, with managed keys')},
+ {d:5,t:'Do you know what customer and personal data you hold, and where it lives?',o:O4('Not with certainty','Partially','A documented inventory','Inventory + classification + a data map')},
+ {d:5,t:'How do you assess and monitor the security of your vendors and suppliers?',o:O4('No','Only informally','A review when we sign them up','Due diligence + periodic review + contract clauses')}
 ];
 const answers=new Array(Q.length).fill(null);
 let i=0;
@@ -270,13 +290,15 @@ function render(){
   let h=`<div class="fade"><div class="qdom">${DOM[q.d].k} · ${DOM[q.d].crit}</div><div class="qtext">${q.t}</div>`;
   q.o.forEach((o,idx)=>{h+=`<button class="opt${answers[i]===idx?' sel':''}" onclick="pick(${idx})">${o[0]}</button>`;});
   $('qbody').innerHTML=h+`</div>`;
-  $('backbtn').style.visibility=i===0?'hidden':'visible';
-  $('nextbtn').disabled=answers[i]===null;
-  $('nextbtn').textContent=i===Q.length-1?'Finish →':'Next';
+  $('backbtn').textContent = i===0 ? '← Back' : '← Previous question';
 }
-function pick(idx){answers[i]=idx;render();}
-function prev(){if(i>0){i--;render();}else go('about');}
-function next(){if(answers[i]===null)return;if(i<Q.length-1){i++;render();}else go('gate');}
+let advTimer=null;
+function pick(idx){
+  answers[i]=idx; render();                 // show the selection, then advance automatically
+  clearTimeout(advTimer);
+  advTimer=setTimeout(()=>{ if(i<Q.length-1){i++;render();} else go('gate'); }, 320);
+}
+function prev(){clearTimeout(advTimer); if(i>0){i--;render();} else go('about');}
 
 /* ===== gate + email validation (simple, best-effort) ===== */
 const BUDGET=[['Not sure yet','na'],['< 15k USD','low'],['15k–40k USD','mid'],['40k+ USD','high']];
@@ -382,11 +404,11 @@ function buildData(contact){
 
   // short structured narrative (3 segments). Fallback always available.
   const fallbackText=[
-    `At ${total}/100 ("${b.l}"), ${b.m} for a ${L.size}-person path to ${L.type}.`,
-    `Your strongest area is ${DOM[bestIdx].k.toLowerCase()} — a solid base to build evidence on.`,
-    `Focus first on ${gaps[0].dm.k.toLowerCase()} and ${gaps[1].dm.k.toLowerCase()}: start by ${gaps[0].dm.act} and ${gaps[1].dm.act}.`
+    `At ${total}/100 your program sits in the "${b.l}" band — ${b.m}. For a ${L.size}-person company pursuing ${L.type} ${L.deadline}, that's a workable position: the task now is less about starting from zero and more about making your controls consistent and your evidence defensible enough to hold up under an auditor's testing.`,
+    `Your strongest area is ${DOM[bestIdx].k.toLowerCase()} (${dscore[bestIdx]}%). That's meaningful — it's one of the harder foundations to retrofit later, so having it in place means much of the remaining work is formalizing and documenting what you already do well, not building it from scratch.`,
+    `Focus first on ${gaps[0].dm.k.toLowerCase()} and ${gaps[1].dm.k.toLowerCase()} — today your two weakest areas, and the ones auditors probe hardest. Start by ${gaps[0].dm.act} and ${gaps[1].dm.act}. Closing these two is usually what moves a score like yours from "close" to audit-ready, and it's exactly the work Schub does with teams week to week.`
   ].join('\n---\n');
-  const prompt=`You are a SOC 2 readiness advisor for Schub, a managed compliance provider. Write a brief readiness note in English, calm and engineering-confident — no hype, no exclamation marks, no markdown, no headings, no labels. Base it ONLY on the DATA; invent no numbers, dates, tools or client names. Return exactly three segments separated by a line containing only --- and keep each segment to 1–2 short sentences. Segment 1: what an overall score of ${total}/100 ("${b.l}") means for a ${L.size}-person organization targeting a ${L.type} report. Segment 2: name their single strongest area and why it helps. Segment 3: name the top two areas to focus on and the concrete next action for each. DATA — overall ${total}/100 (${b.l}); by area ${dscore.map((s,d)=>DOM[d].k+' '+s+'%').join(', ')}; size ${L.size}; driver ${L.driver}; target ${L.type}; deadline ${L.deadline}.`;
+  const prompt=`You are a senior SOC 2 readiness advisor at Schub, a managed compliance provider. Write a sharp, genuinely useful readiness note for the person who just finished this self-assessment — consultative and human, the way an experienced advisor who sits on the auditor's side of the table would talk: grounded, specific, confident. No hype, no exclamation marks, no markdown, no headings, no labels. Base it ONLY on the DATA below; invent no numbers, dates, tools or client names, and address them directly as "you". Return exactly three segments separated by a line containing only ---. Each segment is 2–3 sentences with a real, specific insight — not a generic restatement of the score. Segment 1 — the status: what ${total}/100 ("${b.l}") actually means for a ${L.size}-person company pursuing ${L.type} ${L.deadline}, and what is realistically at stake and achievable from here. Segment 2 — what's working: name their strongest area (${DOM[bestIdx].k}, ${dscore[bestIdx]}%), why that foundation makes the rest easier, and the kind of evidence they likely already have. Segment 3 — where to focus: name the two highest-impact areas to fix first (${gaps[0].dm.k}, ${gaps[1].dm.k}), the concrete next action for each, and the payoff for closing them. DATA — overall ${total}/100 (${b.l}); by area ${dscore.map((s,d)=>DOM[d].k+' '+s+'%').join(', ')}; size ${L.size}; role ${L.role}; driver ${L.driver}; target ${L.type}; deadline ${L.deadline}.`;
 
   const ctx={total,b,dscore,gaps,tl,L,urgent,contact,budget,prompt,fallbackText,doms,gapsHtml,finalNarrative:fallbackText};
 
@@ -466,12 +488,14 @@ function renderResults(ctx){
 
     <div class="rpanel hidden" id="r3">
       <h2 class="sec">Your personalized roadmap to SOC 2</h2>
-      <p class="seclede">Generated from your answers — target <b>${L.type}</b>, estimated ready by <b>${tl.readyBy}</b> (~${tl.total} months).</p>
+      <p class="seclede">Generated from your answers — target <b>${L.type}</b>, estimated ready by <b>${tl.readyBy}</b> (~${tl.total} months). This reflects a standard path — remediation, auditor selection, the observation window where a Type II applies, audit fieldwork and attestation — at a realistic pace for a team your size. Exact dates shift with scope and how quickly evidence comes together.</p>
       <div class="tlwrap"><div class="tlhead"><div style="font-weight:600;font-size:14px;color:#fff">Path to attestation</div><div class="rt">Est. ready by <b>${tl.readyBy}</b></div></div><div class="tl2">${tl.html}</div></div>
       ${tl.warn}
       <div class="cta"><h2>Turn this into a plan</h2><p>A 30-minute review with a Schub specialist to convert your score into a prioritized remediation roadmap.</p><a class="btn" href="${CALENDLY_URL}" target="_blank" rel="noopener">Book a free review</a></div>
-      <div class="intnote"><b>Internal note (not shown to the lead):</b> ${ctx.contact.name} · ${ctx.contact.company} · score ${total}/100 · ${L.type} · ${L.size} · ${L.role} · ${L.driver}${ctx.budget?' · budget '+ctx.budget:''}. ${urgent?'Customer-driven → route to sales now.':'Nurture toward a readiness engagement.'} Full form data is written to the SharePoint Excel on submit.</div>
-      <div style="text-align:center"><button class="back" onclick="showPart(2)">← Back</button> &nbsp; <button class="back" onclick="location.reload()">Start over</button></div>
+      <div class="startover">
+        <p>Assessing more than one entity, or want to retake this after a few changes? You can run a fresh assessment anytime — it only takes a few minutes.</p>
+        <div style="text-align:center"><button class="back backbig" onclick="showPart(2)">← Back</button> &nbsp; <button class="btn ghost" onclick="location.reload()">Start a new assessment ↻</button></div>
+      </div>
     </div>
   </div>`;
   paintNarr(ctx.finalNarrative);
