@@ -224,11 +224,9 @@
 <script>
 /* ===== config to wire up ===== */
 const CALENDLY_URL = "https://calendly.com/luis-vinay-schub/meeting-ceo-q30"; // Schub CEO intro call (same as schub.cloud)
-// Lead capture. INTERNAL TEST build: FormSubmit relay (no account; one-time activation click) — works from any
-// normal host, emails each lead to the inbox below. For production on schub.cloud, swap this for your own
-// same-origin endpoint ("/api/soc2-lead") per INTEGRATION.md. Set to "" to disable capture.
-const LEAD_ENDPOINT = "https://formsubmit.co/ajax/eduardo@schub.cloud"; // activated FormSubmit endpoint (proven delivering)
-const LEAD_MODE = "formsubmit"; // "formsubmit" | "json" (plain JSON POST to your own endpoint)
+// Lead capture: URL of Schub's own endpoint (HTTPS, same origin), e.g. "/api/soc2-lead".
+// Empty = nothing is sent. Never point this at a third-party relay: leads contain personal data.
+const LEAD_ENDPOINT = "";
 
 /* ===== icons ===== */
 const ICON={
@@ -347,14 +345,8 @@ function reveal(){
    Transport is TLS; no secrets live in this page — auth/keys belong in the server-side handler. */
 function submitLead(flat){
   if(!LEAD_ENDPOINT) return;
-  let body=flat;
-  if(LEAD_MODE==='formsubmit'){
-    // FormSubmit AJAX: CORS-enabled JSON; emails the lead instantly as a table. First submission triggers a
-    // one-time activation email to the inbox above (click "Activate Form" once).
-    body=Object.assign({ _subject:"New SOC 2 readiness lead: "+(flat.Company||flat.Name||""), _template:"table", _captcha:"false" }, flat);
-  }
   try{
-    fetch(LEAD_ENDPOINT, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(body), keepalive:true}).catch(()=>{});
+    fetch(LEAD_ENDPOINT, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(flat), keepalive:true}).catch(()=>{});
   }catch(e){}
 }
 

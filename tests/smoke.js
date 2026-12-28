@@ -2,17 +2,22 @@
 // All network traffic is blocked, so no lead is ever sent. Uses made-up data only.
 const { chromium } = require('playwright');
 const assert = require('assert');
+const fs = require('fs');
 const path = require('path');
-const URL = 'file://' + path.resolve(__dirname, '../index.html');
+const URL = 'http://assessment.test/'; // served from disk below, never reaches the network
+const HTML = fs.readFileSync(path.resolve(__dirname, '../index.html'), 'utf8');
+const EMPTY = 'const LEAD_ENDPOINT = "";';
+assert.ok(HTML.includes(EMPTY), 'the repository must not ship with a lead endpoint set');
 const SHOTS = process.env.SHOTS; // optional folder for screenshots
 
-async function run(browser, { name, answers, about, date = '2026-06-10', width = 1280, check }) {
+async function run(browser, { name, answers, about, date = '2026-06-10', width = 1280, endpoint = true, check }) {
   const page = await browser.newPage({ viewport: { width, height: 850 } });
   const errors = [], leads = [];
   page.on('pageerror', e => errors.push(e.message));
   await page.route('**/*', r => {
     if (r.request().method() === 'POST') { leads.push(r.request().postDataJSON()); return r.fulfill({ status: 200, body: '{}' }); }
-    return r.request().url().startsWith('file:') ? r.continue() : r.abort();
+    if (r.request().url() !== URL) return r.abort();
+    return r.fulfill({ contentType: 'text/html', body: endpoint ? HTML.replace(EMPTY, 'const LEAD_ENDPOINT = "/api/test";') : HTML });
   });
   await page.clock.install({ time: new Date(date + 'T12:00:00') });
   await page.goto(URL);
@@ -43,8 +48,8 @@ async function run(browser, { name, answers, about, date = '2026-06-10', width =
     if (n < 3) await page.click(n === 1 ? '#r1 .btn' : '#r2 .ghost');
   }
   assert.deepEqual(errors, []);
-  assert.equal(leads.length, 1);
-  assert.ok(!/undefined|NaN|null/.test(out.r1 + out.r2 + out.r3 + JSON.stringify(leads[0])));
+  assert.equal(leads.length, endpoint ? 1 : 0);
+  assert.ok(!/undefined|NaN|null/.test(out.r1 + out.r2 + out.r3 + JSON.stringify(leads[0] || '')));
   check(out, leads[0]);
   await page.close();
   console.log('ok -', name);
@@ -63,6 +68,7 @@ const cases = [
     assert.match(o.r3, /Type I audit/);
     assert.doesNotMatch(o.r3, /Type II audit/);
   } },
+  { name: 'no-endpoint-sends-nothing', endpoint: false, answers: 2, about: [0, 0, 0, 0, 0], check() {} },
   { name: 'one-gap', answers: [...Array(15).fill(3), 0], about: [1, 1, 3, 3, 1], check(o) {
     assert.match(o.r2, /Your priority gap —/);
     assert.match(o.r1, /only area with room/);
