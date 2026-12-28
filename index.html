@@ -12,9 +12,9 @@
   :root{
     --violet:#5B12A1; --violet-deep:#3F007C; --night:#220340; --night-2:#1A0233;
     --band:#2D0653; --electric:#A440E5; --lavender:#807EFF;
-    --ink:#3A3A3A; --grey:#7C7C7C; --light:#F4F4F4; --ice:#F5F8FF;
-    --black:#050507; --white:#FFFFFF; --accent:#05CDC2;
-    --line:rgba(58,58,58,.12); --good:#15803D; --warn:#CA8A04; --serious:#EA580C; --crit:#DC2626;
+    --ink:#3A3A3A; --grey:#666666; --light:#F4F4F4; --ice:#F5F8FF;
+    --black:#050507; --white:#FFFFFF; --accent:#05CDC2; --accent-ink:#067A74;
+    --line:rgba(58,58,58,.12); --good:#15803D; --warn:#925A05; --serious:#C2410C; --crit:#DC2626;
     --font:"Red Hat Display","Segoe UI",system-ui,-apple-system,Arial,sans-serif;
     --r-sm:8px; --r-md:16px; --r-lg:20px; --r-pill:50px;
   }
@@ -25,7 +25,7 @@
   .nav{display:flex;align-items:center;gap:12px;margin-bottom:22px;flex-wrap:wrap;background:var(--night);padding:14px 22px;border-radius:var(--r-md)}
   .mark{width:30px;height:30px;border-radius:var(--r-sm);background:linear-gradient(135deg,var(--violet),var(--night));display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;flex:none}
   .nav b{font-size:15px;color:var(--night)} .nav .tag{font-size:12.5px;color:var(--grey)}
-  .eyebrow{font-size:13px;font-weight:600;color:var(--accent);margin:0 0 10px}
+  .eyebrow{font-size:13px;font-weight:600;color:var(--accent-ink);margin:0 0 10px}
   .card{background:var(--white);border:1px solid var(--line);border-radius:var(--r-md);padding:32px}
   .hero{background:radial-gradient(120% 140% at 15% 0%,var(--violet) 0%,var(--night) 55%,var(--night-2) 100%);color:#fff;border:none;border-radius:var(--r-lg);padding:46px 38px}
   .hero h1{font-size:38px;font-weight:600;line-height:1.08;color:#fff;margin-bottom:14px}
@@ -47,7 +47,7 @@
   .progress i{display:block;height:100%;background:var(--accent);transition:width .3s}
   .pcount{display:flex;justify-content:space-between;gap:12px;font-size:12.5px;color:var(--grey);margin-bottom:24px}
   .pcount span:last-child{text-align:right}
-  .qdom{font-size:12px;font-weight:600;color:var(--accent);margin-bottom:9px}
+  .qdom{font-size:12px;font-weight:600;color:var(--accent-ink);margin-bottom:9px}
   .qtext{font-size:21px;font-weight:600;color:var(--night);margin:0 0 20px;line-height:1.3}
   .opt{display:block;width:100%;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:var(--r-sm);padding:15px 16px;margin-bottom:10px;font-size:15px;color:var(--ink);transition:.12s;line-height:1.35}
   .opt:hover{border-color:var(--violet);background:#FBF8FF}
@@ -95,7 +95,7 @@
   h2.sec{font-size:21px;color:var(--night);font-weight:600;margin:28px 0 8px;line-height:1.3}
   .seclede{color:var(--grey);font-size:14px;margin:0 0 16px;line-height:1.5}
   #narrative .nblock{margin:0 0 15px}
-  #narrative .nlabel{font-size:12px;font-weight:700;color:var(--accent);margin-bottom:4px}
+  #narrative .nlabel{font-size:12px;font-weight:700;color:var(--accent-ink);margin-bottom:4px}
   #narrative p{font-size:15px;color:var(--ink);margin:0;line-height:1.55}
   .dom{margin:13px 0}
   .domhead{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:14.5px;margin-bottom:6px}
@@ -109,9 +109,9 @@
   .tlwrap{background:var(--night);border-radius:var(--r-md);padding:26px 16px 20px;overflow-x:auto}
   .tlhead{color:#fff;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin:0 6px 14px}
   .tlhead .rt{font-size:13px;color:#CDBEE6}.tlhead .rt b{color:var(--accent)}
-  .tl2{position:relative;display:flex;align-items:stretch;min-width:760px}
+  .tl2{position:relative;display:flex;align-items:stretch;min-width:700px}
   .tl2::before{content:"";position:absolute;left:14px;right:14px;top:142px;height:2px;background:rgba(255,255,255,.22)}
-  .node{flex:1;min-width:var(--min,156px);display:flex;flex-direction:column;align-items:center}
+  .node{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center}
   .slot{height:120px;width:100%;display:flex;justify-content:center;padding:0 6px}
   .slot.top{align-items:flex-end;padding-bottom:7px}.slot.bot{align-items:flex-start;padding-top:7px}
   .dot{height:44px;display:flex;align-items:center;justify-content:center;position:relative;z-index:1}
@@ -149,6 +149,10 @@
   .backbig{border:1.5px solid var(--line);border-radius:var(--r-pill);padding:11px 22px;color:var(--violet);font-weight:600;background:#fff}
   .backbig:hover{border-color:var(--violet);background:var(--ice)}
   .quiznav{justify-content:flex-start}
+  button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--electric);outline-offset:2px}
+  [tabindex="-1"]:focus{outline:none}
+  .btn:disabled{opacity:.45;cursor:not-allowed}.btn:disabled:hover{background:var(--violet);color:#fff}
+  @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
   .startover{margin-top:22px}.startover p{font-size:13px;color:var(--grey);margin:0 0 10px;text-align:center}
 </style>
 </head>
@@ -168,7 +172,7 @@
       <p>In about 4 minutes you'll get an <b>instant readiness score</b>, a clear read on your <b>biggest gaps</b>, and a <b>personalized roadmap to attestation</b> built around your timeline — all mapped to the SOC 2 Trust Services Criteria.</p>
       <p class="hv">Most teams start SOC 2 unsure what an auditor will actually expect. You'll walk away knowing your number, what's holding you back, and the fastest path to the report your customers keep asking for.</p>
     </div>
-    <div class="meta"><div><span class="dot"></span>4–5 minutes</div><div><span class="dot"></span>Plain-language questions</div><div><span class="dot"></span>Instant score + roadmap</div></div>
+    <div class="meta"><div><span class="dot"></span>About 4 minutes</div><div><span class="dot"></span>Plain-language questions</div><div><span class="dot"></span>Instant score + roadmap</div></div>
     <button class="btn" onclick="go('about')">Start the assessment →</button>
   </section>
 
@@ -182,7 +186,7 @@
 
   <!-- QUIZ -->
   <section id="quiz" class="card hidden">
-    <div class="progress"><i id="pbar"></i></div>
+    <div class="progress" id="progress" role="progressbar" aria-label="Assessment progress" aria-valuemin="0" aria-valuemax="16"><i id="pbar"></i></div>
     <div class="pcount"><span id="pnum"></span><span id="pdom"></span></div>
     <div id="qbody"></div>
     <div class="nav-btns quiznav"><button class="back backbig" id="backbtn" onclick="prev()">← Back</button></div>
@@ -193,14 +197,16 @@
     <p class="eyebrow">Almost there</p>
     <h2 class="qtext">Where should we send your report?</h2>
     <div class="stay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4Z"/></svg><div>Your full results — score, gaps and personalized roadmap — appear <b>on the very next screen, instantly</b>. We'll also email you the complete report as a PDF so you can share it with your team.</div></div>
+    <form novalidate onsubmit="event.preventDefault();reveal()">
     <div class="two">
-      <div class="field"><label>Full name</label><input id="fname" type="text" placeholder="Jane Doe" autocomplete="name"></div>
-      <div class="field"><label>Company</label><input id="company" type="text" placeholder="Company Inc." autocomplete="organization"></div>
+      <div class="field"><label for="fname">Full name</label><input id="fname" aria-describedby="fnameerr" type="text" placeholder="Jane Doe" autocomplete="name"><div class="err" id="fnameerr" role="alert"></div></div>
+      <div class="field"><label for="company">Company</label><input id="company" aria-describedby="companyerr" type="text" placeholder="Company Inc." autocomplete="organization"><div class="err" id="companyerr" role="alert"></div></div>
     </div>
-    <div class="field"><label>Email</label><input id="email" type="email" placeholder="you@company.com" autocomplete="email"><div class="err" id="emailerr"></div></div>
-    <div class="field"><label>Budget allocated for compliance this year <span class="opt-flag">(optional)</span></label><div class="opts-row" id="budgetrow"></div></div>
-    <button class="btn block" onclick="reveal()">See my results →</button>
+    <div class="field"><label for="email">Email</label><input id="email" aria-describedby="emailerr" type="email" placeholder="you@company.com" autocomplete="email"><div class="err" id="emailerr" role="alert"></div></div>
+    <div class="field" role="group" aria-labelledby="budgetlabel"><label id="budgetlabel">Budget allocated for compliance this year <span class="opt-flag">(optional)</span></label><div class="opts-row" id="budgetrow"></div></div>
+    <button type="submit" class="btn block">See my results →</button>
     <div class="fine">By continuing you agree that Schub may contact you about your assessment. No spam.</div>
+    </form>
   </section>
 
   <!-- LOADING -->
@@ -208,7 +214,7 @@
     <p class="eyebrow" style="text-align:center">Preparing your report</p>
     <h2 class="qtext" style="text-align:center;margin-bottom:0">Analyzing your answers…</h2>
     <div class="lbar"><i id="lbarfill"></i></div>
-    <div id="lstatus"></div>
+    <div id="lstatus" role="status"></div>
   </section>
 
   <!-- RESULTS -->
@@ -234,7 +240,11 @@ const ICON={
 };
 const svg=k=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+ICON[k]+'</svg>';
 const $=id=>document.getElementById(id);
-function go(id){['intro','about','quiz','gate','loading','results'].forEach(s=>$(s).classList.add('hidden'));$(id).classList.remove('hidden');window.scrollTo({top:0,behavior:'smooth'});}
+function go(id){['intro','about','quiz','gate','loading','results'].forEach(s=>$(s).classList.add('hidden'));$(id).classList.remove('hidden');toTop();focusOn($(id).querySelector('h1,h2,.qtext'));}
+const toTop=()=>window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+// move keyboard / screen-reader focus to the new step's heading
+function focusOn(el){if(el){el.tabIndex=-1;el.focus({preventScroll:true});}}
+function select(el,sel){el.parentNode.querySelectorAll(sel).forEach(c=>{const on=c===el;c.classList.toggle('sel',on);c.setAttribute('aria-pressed',on);});}
 
 /* ===== qualifiers ===== */
 const ABOUT=[
@@ -246,10 +256,10 @@ const ABOUT=[
 ];
 const about={};
 function renderAbout(){
-  $('aboutbody').innerHTML=ABOUT.map((g,gi)=>`<div class="group"><label>${g.label}</label><div class="opts-row">${
-    g.opts.map(o=>`<button class="chip" onclick="pickChip(${gi},'${o[1]}',this)">${o[0]}</button>`).join('')}</div></div>`).join('');
+  $('aboutbody').innerHTML=ABOUT.map((g,gi)=>`<div class="group" role="group" aria-labelledby="ab${gi}"><label id="ab${gi}">${g.label}</label><div class="opts-row">${
+    g.opts.map(o=>`<button type="button" class="chip" aria-pressed="false" onclick="pickChip(${gi},'${o[1]}',this)">${o[0]}</button>`).join('')}</div></div>`).join('');
 }
-function pickChip(gi,v,el){about[ABOUT[gi].k]=v;el.parentNode.querySelectorAll('.chip').forEach(c=>c.classList.remove('sel'));el.classList.add('sel');$('aboutnext').disabled=Object.keys(about).length<ABOUT.length;}
+function pickChip(gi,v,el){about[ABOUT[gi].k]=v;select(el,'.chip');$('aboutnext').disabled=Object.keys(about).length<ABOUT.length;}
 function afterAbout(){i=0;go('quiz');render();}
 
 /* ===== readiness questions ===== */
@@ -278,23 +288,24 @@ const Q=[
  {d:4,t:'How are backups and recovery managed and tested?',o:O4("We don't have reliable backups",'We back up, but have never tested a restore','We back up and test restoring now and then','Automatic backups, tested, with recovery targets set')},
  {d:5,t:'Is your data encrypted both at rest and in transit?',o:O4('Neither reliably','Only when sent','Both, on the main systems','Both, everywhere, with managed keys')},
  {d:5,t:'Do you know what customer and personal data you hold, and where it lives?',o:O4('Not with certainty','Partially','A documented inventory','Inventory + classification + a data map')},
- {d:5,t:'How do you assess and monitor the security of your vendors and suppliers?',o:O4('No','Only informally','A review when we sign them up','Due diligence + periodic review + contract clauses')}
+ {d:5,t:'How do you assess and monitor the security of your vendors and suppliers?',o:O4("We don't",'Only informally','A review when we sign them up','Due diligence + periodic review + contract clauses')}
 ];
 const answers=new Array(Q.length).fill(null);
 let i=0;
 function render(){
   const q=Q[i];
-  $('pbar').style.width=(i/Q.length*100)+'%';
+  $('pbar').style.width=(i/Q.length*100)+'%';$('progress').setAttribute('aria-valuenow',i);
   $('pnum').textContent=`Question ${i+1} of ${Q.length}`;
   $('pdom').textContent=DOM[q.d].k;
   let h=`<div class="fade"><div class="qdom">${DOM[q.d].k} · ${DOM[q.d].crit}</div><div class="qtext">${q.t}</div>`;
-  q.o.forEach((o,idx)=>{h+=`<button class="opt${answers[i]===idx?' sel':''}" onclick="pick(${idx})">${o[0]}</button>`;});
+  q.o.forEach((o,idx)=>{h+=`<button class="opt${answers[i]===idx?' sel':''}" aria-pressed="${answers[i]===idx}" onclick="pick(${idx},this)">${o[0]}</button>`;});
   $('qbody').innerHTML=h+`</div>`;
   $('backbtn').textContent = i===0 ? '← Back' : '← Previous question';
+  focusOn($('qbody').querySelector('.qtext'));
 }
 let advTimer=null;
-function pick(idx){
-  answers[i]=idx; render();                 // show the selection, then advance automatically
+function pick(idx,el){
+  answers[i]=idx; select(el,'.opt');                 // show the selection, then advance automatically
   clearTimeout(advTimer);
   advTimer=setTimeout(()=>{ if(i<Q.length-1){i++;render();} else go('gate'); }, 320);
 }
@@ -303,8 +314,8 @@ function prev(){clearTimeout(advTimer); if(i>0){i--;render();} else go('about');
 /* ===== gate + email validation (simple, best-effort) ===== */
 const BUDGET=[['Not sure yet','na'],['< 15k USD','low'],['15k–40k USD','mid'],['40k+ USD','high']];
 let budget=null;
-$('budgetrow').innerHTML=BUDGET.map(b=>`<button class="chip" onclick="pickBudget('${b[1]}',this)">${b[0]}</button>`).join('');
-function pickBudget(v,el){budget=v;el.parentNode.querySelectorAll('.chip').forEach(c=>c.classList.remove('sel'));el.classList.add('sel');}
+$('budgetrow').innerHTML=BUDGET.map(b=>`<button type="button" class="chip" aria-pressed="false" onclick="pickBudget('${b[1]}',this)">${b[0]}</button>`).join('');
+function pickBudget(v,el){budget=v;select(el,'.chip');}
 function emailProblem(e){
   if(!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(e)) return 'Please enter a valid email address.';
   const dom=e.split('@')[1].toLowerCase();
@@ -315,11 +326,14 @@ function emailProblem(e){
 }
 function reveal(){
   const name=$('fname').value.trim(), company=$('company').value.trim(), e=$('email').value.trim();
-  const err=$('emailerr');
-  if(!name||!company){err.textContent='Please add your name and company.';err.style.display='block';return;}
-  const ep=emailProblem(e);
-  if(ep){err.textContent=ep;err.style.display='block';return;}
-  err.style.display='none';
+  const problems={fname:name?'':'Please add your name.',company:company?'':'Please add your company.',email:emailProblem(e)};
+  let firstBad=null;
+  for(const [id,msg] of Object.entries(problems)){
+    const err=$(id+'err');err.textContent=msg;err.style.display=msg?'block':'none';
+    $(id).setAttribute('aria-invalid',!!msg);
+    if(msg&&!firstBad)firstBad=$(id);
+  }
+  if(firstBad){firstBad.focus();return;}
   const {flat,ctx}=buildData({name,company,email:e});
   submitLead(flat);
   runTransition(ctx);
@@ -360,13 +374,13 @@ function fmt(base,off,len){
   return MON[s.getMonth()]+' '+s.getFullYear()+' – '+MON[e.getMonth()]+' '+e.getFullYear();
 }
 function buildTimeline(score){
-  const base=new Date();base.setMonth(base.getMonth()+1);
+  const now=new Date(),base=new Date(now.getFullYear(),now.getMonth()+1,1); // 1st of next month (setMonth would overflow on the 29th–31st)
   const type=about.type,t2=type==='type2',rem=score<40?3:score<70?2:1;
   const ph=[];
   ph.push({len:rem,icon:'shield',top:'Readiness & remediation',bot:'Close priority gaps · build evidence'});
   ph.push({len:1,icon:'bank',top:'Auditor & budget',bot:'Select auditor · confirm scope'});
   if(t2)ph.push({len:3,icon:'eye',top:'Observation period',bot:'Controls operate (3–6 months)'});
-  ph.push({len:1,icon:'audit',top:(type==='type1'?'Type I audit':'Type II audit'),bot:'Auditor testing & review'});
+  ph.push({len:1,icon:'audit',top:(t2?'Type II audit':'Type I audit'),bot:'Auditor testing & review'});
   ph.push({len:1,icon:'report',top:'Attestation',bot:'SOC 2 report issued (~20 business days)'});
   let off=0;const total=ph.reduce((a,p)=>a+p.len,0);
   const html=ph.map((p,idx)=>{
@@ -376,7 +390,7 @@ function buildTimeline(score){
   }).join('');
   const readyBy=fmt(base,total-1,1),dl=parseInt(about.deadline,10);
   let warn='';
-  if(dl>0&&total>dl)warn=`<div class="note" style="margin-top:14px;background:#FFF4EC;border-color:#F2770C;color:#9A4B0E"><b>Aggressive timeline.</b> Your target (${dl} months) is shorter than the ~${total} months this path needs. Consider starting with <b>Type I</b> as a bridge, running remediation in parallel, or scoping tightly.</div>`;
+  if(dl>0&&total>dl)warn=`<div class="note" style="margin-top:14px;background:#FFF4EC;border-color:#F2770C;color:#9A4B0E"><b>Aggressive timeline.</b> Your target (${dl} months) is shorter than the ~${total} months this path needs. Consider ${t2?'starting with <b>Type I</b> as a bridge, ':''}running remediation in parallel${t2?',':''} or scoping tightly.</div>`;
   if(type==='unsure')warn+=`<div class="note" style="margin-top:14px">Shown as a <b>Type I</b> path (faster). Type I attests control design at a point in time; Type II then proves controls operate over 3–6 months. Many teams do Type I first, then Type II.</div>`;
   return{html,total,readyBy,warn};
 }
@@ -395,7 +409,7 @@ function buildData(contact){
   const dscore=DOM.map((_,d)=>{const qs=Q.map((q,idx)=>({q,idx})).filter(x=>x.q.d===d);const sum=qs.reduce((a,x)=>a+answers[x.idx],0);return Math.round(sum/(qs.length*3)*100);});
   const total=Math.round(answers.reduce((a,b)=>a+b,0)/(Q.length*3)*100);
   const b=band(total);
-  const gaps=DOM.map((dm,d)=>({dm,s:dscore[d]})).sort((x,y)=>x.s-y.s).slice(0,3);
+  const gaps=DOM.map((dm,d)=>({dm,s:dscore[d]})).filter(g=>g.s<100).sort((x,y)=>x.s-y.s).slice(0,3); // areas at 100% are not gaps
   const bestIdx=dscore.indexOf(Math.max(...dscore));
   const tl=buildTimeline(total);const L=labels();const urgent=about.driver==='deal';
 
@@ -403,12 +417,30 @@ function buildData(contact){
   const gapsHtml=gaps.map(g=>`<div class="gap"><b>${g.dm.k} — ${g.s}%</b><p>${g.dm.svc}</p></div>`).join('');
 
   // short structured narrative (3 segments). Fallback always available.
+  const low=k=>k.toLowerCase().replace('iam','IAM').replace('sdlc','SDLC');
+  const best=dscore[bestIdx], goal=about.type==='unsure'?'a first SOC 2 report':'a SOC 2 '+L.type+' report';
+  const when=about.deadline==='0'?'with no fixed date':L.deadline;
+  const outlook={
+    'Starting point':"most of the work is still ahead, and that's a normal place to begin: put the core controls in place first, then start collecting evidence that they run.",
+    'Foundations':'the task now is making the controls you have consistent, and filling the areas where they are missing.',
+    'Developing':'the task now is closing a few specific gaps and making your evidence strong enough to hold up under an auditor\u2019s testing.',
+    'Audit-ready':'the task now is confirming these answers against real evidence, because an auditor tests what you can show.'
+  }[b.l];
+  const working=best>=50
+    ? `Your strongest area is ${low(DOM[bestIdx].k)} (${best}%). Much of the remaining work there is formalizing and documenting what you already do, not building it from scratch.`
+    : best>0
+    ? `No area is well established yet. The furthest along is ${low(DOM[bestIdx].k)} (${best}%), so there is something to build on, but it still needs work before an auditor could rely on it.`
+    : `Your answers don't show established controls in any area yet. The upside is that you can design them around the SOC 2 criteria from day one instead of reworking old processes.`;
+  const focus=gaps.length===0
+    ? `You reported mature controls in every area, so there is no obvious gap to fix first. The best next step is an independent check of your evidence before you engage an auditor.`
+    : gaps.length===1
+    ? `Focus on ${low(gaps[0].dm.k)} (${gaps[0].s}%), the only area with room to improve. Start by ${gaps[0].dm.act}. This is work Schub does with teams week to week.`
+    : `Focus first on ${low(gaps[0].dm.k)} (${gaps[0].s}%) and ${low(gaps[1].dm.k)} (${gaps[1].s}%). Start by ${gaps[0].dm.act}, then move to ${gaps[1].dm.act}. This is work Schub does with teams week to week.`;
   const fallbackText=[
-    `At ${total}/100 your program sits in the "${b.l}" band — ${b.m}. For a ${L.size}-person company pursuing ${L.type} ${L.deadline}, that's a workable position: the task now is less about starting from zero and more about making your controls consistent and your evidence defensible enough to hold up under an auditor's testing.`,
-    `Your strongest area is ${DOM[bestIdx].k.toLowerCase()} (${dscore[bestIdx]}%). That's meaningful — it's one of the harder foundations to retrofit later, so having it in place means much of the remaining work is formalizing and documenting what you already do well, not building it from scratch.`,
-    `Focus first on ${gaps[0].dm.k.toLowerCase()} and ${gaps[1].dm.k.toLowerCase()} — today your two weakest areas, and the ones auditors probe hardest. Start by ${gaps[0].dm.act} and ${gaps[1].dm.act}. Closing these two is usually what moves a score like yours from "close" to audit-ready, and it's exactly the work Schub does with teams week to week.`
+    `At ${total}/100 your program sits in the "${b.l}" band: ${b.m}. For a ${L.size} person company pursuing ${goal} ${when}, ${outlook}`,
+    working, focus
   ].join('\n---\n');
-  const prompt=`You are a senior SOC 2 readiness advisor at Schub, a managed compliance provider. Write a sharp, genuinely useful readiness note for the person who just finished this self-assessment — consultative and human, the way an experienced advisor who sits on the auditor's side of the table would talk: grounded, specific, confident. No hype, no exclamation marks, no markdown, no headings, no labels. Base it ONLY on the DATA below; invent no numbers, dates, tools or client names, and address them directly as "you". Return exactly three segments separated by a line containing only ---. Each segment is 2–3 sentences with a real, specific insight — not a generic restatement of the score. Segment 1 — the status: what ${total}/100 ("${b.l}") actually means for a ${L.size}-person company pursuing ${L.type} ${L.deadline}, and what is realistically at stake and achievable from here. Segment 2 — what's working: name their strongest area (${DOM[bestIdx].k}, ${dscore[bestIdx]}%), why that foundation makes the rest easier, and the kind of evidence they likely already have. Segment 3 — where to focus: name the two highest-impact areas to fix first (${gaps[0].dm.k}, ${gaps[1].dm.k}), the concrete next action for each, and the payoff for closing them. DATA — overall ${total}/100 (${b.l}); by area ${dscore.map((s,d)=>DOM[d].k+' '+s+'%').join(', ')}; size ${L.size}; role ${L.role}; driver ${L.driver}; target ${L.type}; deadline ${L.deadline}.`;
+  const prompt=`You are a senior SOC 2 readiness advisor at Schub, a managed compliance provider. Write a sharp, genuinely useful readiness note for the person who just finished this self-assessment — consultative and human, the way an experienced advisor who sits on the auditor's side of the table would talk: grounded, specific, confident. No hype, no exclamation marks, no markdown, no headings, no labels. Base it ONLY on the DATA below; invent no numbers, dates, tools or client names, and address them directly as "you". Return exactly three segments separated by a line containing only ---. Each segment is 2–3 sentences with a real, specific insight — not a generic restatement of the score. Segment 1 — the status: what ${total}/100 ("${b.l}") actually means for a ${L.size}-person company pursuing ${L.type} ${L.deadline}, and what is realistically at stake and achievable from here. Segment 2 — what's working: name their strongest area (${DOM[bestIdx].k}, ${dscore[bestIdx]}%), why that foundation makes the rest easier, and the kind of evidence they likely already have. Segment 3 — where to focus: ${gaps.length?`name the highest-impact areas to fix first (${gaps.slice(0,2).map(g=>g.dm.k).join(', ')}), the concrete next action for each, and the payoff for closing them`:'every area scored 100%, so recommend independently validating the evidence before engaging an auditor'}. DATA — overall ${total}/100 (${b.l}); by area ${dscore.map((s,d)=>DOM[d].k+' '+s+'%').join(', ')}; size ${L.size}; role ${L.role}; driver ${L.driver}; target ${L.type}; deadline ${L.deadline}.`;
 
   const ctx={total,b,dscore,gaps,tl,L,urgent,contact,budget,prompt,fallbackText,doms,gapsHtml,finalNarrative:fallbackText};
 
@@ -454,13 +486,13 @@ function runTransition(ctx){
   Promise.all([getNarrative(ctx),minWait]).then(([text])=>{
     clearInterval(iv); ctx.finalNarrative=text;
     st.textContent='Ready'; fill.style.width='100%';
-    setTimeout(()=>{renderResults(ctx);go('results');},520);
+    setTimeout(()=>{renderResults(ctx);go('results');focusOn($('r1').querySelector('h2'));},520);
   });
 }
 
 /* ===== results ===== */
 function renderResults(ctx){
-  const {total,b,L,urgent,tl,doms,gapsHtml}=ctx;
+  const {total,b,L,urgent,tl,doms,gaps,gapsHtml}=ctx;
   $('results').innerHTML=`<div class="fade">
     <div class="stepper"><span class="rstep" data-s="1"><b>1</b>Score</span><span class="rstep" data-s="2"><b>2</b>Breakdown</span><span class="rstep" data-s="3"><b>3</b>Roadmap</span></div>
 
@@ -468,8 +500,8 @@ function renderResults(ctx){
       <div style="text-align:center">
         <p class="eyebrow" style="text-align:center">Your SOC 2 readiness</p>
         <div class="gaugewrap"><div class="gauge" style="background:conic-gradient(${b.c} ${total*3.6}deg,#EDE9F4 0)"><div class="v"><div class="n" style="color:${b.c}">${total}</div><div class="d">/ 100</div></div></div>
-        <div class="tier" style="background:${b.c}1A;color:${b.c}">${b.l}</div></div>
-        <div class="summary"><span class="pill">Size <b>${L.size}</b></span><span class="pill">You <b>${L.role}</b></span><span class="pill">Goal <b>${L.type}</b></span><span class="pill ${urgent?'urg':''}">${urgent?'A deal depends on this':L.driver}</span></div>
+        <div class="tier" style="background:color-mix(in srgb,${b.c} 10%,#fff);color:${b.c}">${b.l}</div></div>
+        <div class="summary"><span class="pill">Size <b>${L.size}</b></span><span class="pill">You <b>${L.role}</b></span><span class="pill">Goal <b>${about.type==='unsure'?'Not sure yet':L.type}</b></span><span class="pill ${urgent?'urg':''}">${urgent?'A deal depends on this':L.driver}</span></div>
       </div>
       <h2 class="sec">What this means for you</h2>
       <div id="narrative"></div>
@@ -480,15 +512,14 @@ function renderResults(ctx){
       <h2 class="sec">Breakdown by area</h2>
       <p class="seclede">How each SOC 2 area scored, from your answers.</p>
       ${doms}
-      <h2 class="sec">Your 3 priority gaps — and how Schub closes them</h2>
-      ${gapsHtml}
+      ${gaps.length?`<h2 class="sec">Your ${gaps.length>1?gaps.length+' priority gaps':'priority gap'} — and how Schub ${gaps.length>1?'closes them':'closes it'}</h2>${gapsHtml}`:`<h2 class="sec">No gaps in your answers</h2><p class="seclede">A self-assessment can't confirm that evidence would pass an auditor's testing. A Schub specialist can check it with you.</p>`}
       <div class="nav-btns"><a class="btn" href="${CALENDLY_URL}" target="_blank" rel="noopener">Book a call about our services</a><button class="btn ghost" onclick="showPart(3)">See your roadmap →</button></div>
       <div style="text-align:center"><button class="back" onclick="showPart(1)">← Back</button></div>
     </div>
 
     <div class="rpanel hidden" id="r3">
       <h2 class="sec">Your personalized roadmap to SOC 2</h2>
-      <p class="seclede">Generated from your answers — target <b>${L.type}</b>, estimated ready by <b>${tl.readyBy}</b> (~${tl.total} months). This reflects a standard path — remediation, auditor selection, the observation window where a Type II applies, audit fieldwork and attestation — at a realistic pace for a team your size. Exact dates shift with scope and how quickly evidence comes together.</p>
+      <p class="seclede">Generated from your answers — target <b>${about.type==='type2'?'Type II':'Type I'}</b>, estimated ready by <b>${tl.readyBy}</b> (~${tl.total} months). This reflects a standard path — remediation, auditor selection, the observation window where a Type II applies, audit fieldwork and attestation — at a typical pace. Exact dates shift with scope and how quickly evidence comes together.</p>
       <div class="tlwrap"><div class="tlhead"><div style="font-weight:600;font-size:14px;color:#fff">Path to attestation</div><div class="rt">Est. ready by <b>${tl.readyBy}</b></div></div><div class="tl2">${tl.html}</div></div>
       ${tl.warn}
       <div class="cta"><h2>Turn this into a plan</h2><p>A 30-minute review with a Schub specialist to convert your score into a prioritized remediation roadmap.</p><a class="btn" href="${CALENDLY_URL}" target="_blank" rel="noopener">Book a free review</a></div>
@@ -518,7 +549,7 @@ function paintNarr(text){
 function showPart(n){
   ['r1','r2','r3'].forEach((id,ix)=>{const el=$(id);if(el)el.classList.toggle('hidden',ix!==n-1);});
   document.querySelectorAll('.rstep').forEach(s=>s.classList.toggle('on',+s.dataset.s<=n));
-  window.scrollTo({top:0,behavior:'smooth'});
+  toTop(); focusOn($('r'+n).querySelector('h2'));
 }
 
 renderAbout();
